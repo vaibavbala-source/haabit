@@ -1,4 +1,4 @@
-name: Build APK
+name: Build APK and PC app
 on:
   push:
     branches: [main, master]
@@ -19,8 +19,10 @@ jobs:
           gradle-version: '8.9'
       - name: Build APK
         run: |
-          # works whether the project sits at the repo root or inside a HabitLoop/ folder
           cd "$(dirname "$(find . -name settings.gradle -not -path './.git/*' | head -n 1)")"
+          for f in app/build.gradle app/src/main/AndroidManifest.xml app/src/main/assets/index.html; do
+            [ -f "$f" ] || { echo "::error::Missing $f next to settings.gradle."; exit 1; }
+          done
           gradle assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/HabitLoop.apk"
       - name: Publish APK as the "latest" release
@@ -28,8 +30,34 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete latest --yes --cleanup-tag || true
-          gh release create latest HabitLoop.apk --title "Habit Loop build ${{ github.run_number }}" --notes "Open this page on your Android phone and tap HabitLoop.apk to install."
+          gh release create latest HabitLoop.apk --title "Habit Loop build ${{ github.run_number }}" --notes "Tap HabitLoop.apk on your phone, or HabitLoop-PC.exe on Windows."
       - uses: actions/upload-artifact@v4
         with:
           name: HabitLoop-apk
           path: HabitLoop.apk
+
+  pc:
+    needs: build
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build HabitLoop-PC.exe
+        run: |
+          cd "$(dirname "$(find . -name settings.gradle -not -path './.git/*' | head -n 1)")"
+          python -m pip install pyinstaller
+          python -m PyInstaller --onefile --noconsole --name HabitLoop-PC --add-data "app/src/main/assets/index.html;." pc/habitloop_pc.py
+          cp dist/HabitLoop-PC.exe "$GITHUB_WORKSPACE/HabitLoop-PC.exe"
+      - name: Add the PC app to the "latest" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload latest HabitLoop-PC.exe --clobber
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HabitLoop-PC
+          path: HabitLoop-PC.exe
