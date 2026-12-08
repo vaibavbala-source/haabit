@@ -1,9 +1,0 @@
-<resources>
-    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:statusBarColor">#FF2E6E</item>
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowBackground">@color/bg</item>
-        <item name="android:colorAccent">#FF2E6E</item>
-    </style>
-    <color name="bg">#FFF6F1</color>
-</resources>
