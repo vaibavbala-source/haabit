@@ -1,0 +1,11 @@
+<resources>
+    <!-- OnePlus glass widget, light mode (dark mode values in values-night) -->
+    <!-- glass base is opaque; the app's slider sets its alpha at runtime -->
+    <color name="op_glass">#FFF7F7F7</color>
+    <color name="op_stroke">#80FFFFFF</color>
+    <color name="op_text">#FF141414</color>
+    <color name="op_sub">#99141414</color>
+    <color name="op_track">#1F000000</color>
+    <color name="op_row">#0D000000</color>
+    <color name="op_red">#FFEB0028</color>
+</resources>

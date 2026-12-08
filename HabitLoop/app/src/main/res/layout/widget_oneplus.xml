@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OnePlus / ColorOS glass style. Same view ids as widget.xml so HabitWidget fills both. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- glass: base tint (alpha from the app slider), frost grain + sheen for the "blur" look -->
+    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="@drawable/widget_op_mask" android:clipToOutline="true">
+        <ImageView android:id="@+id/bg" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:src="@drawable/widget_op_bg" android:scaleType="fitXY" />
+        <ImageView android:id="@+id/frost" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:src="@drawable/widget_frost" android:scaleType="fitXY" android:visibility="gone" />
+        <ImageView android:id="@+id/sheen" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:src="@drawable/widget_op_sheen" android:scaleType="fitXY" android:visibility="gone" />
+    </FrameLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="horizontal" android:padding="16dp">
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="0.95"
+            android:orientation="vertical">
+            <!-- op_clock draws every "1" in OnePlus red; other digits use textColor -->
+            <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:format12Hour="h:mm" android:format24Hour="HH:mm" android:includeFontPadding="false"
+                android:fontFamily="@font/op_clock" android:textColor="@color/op_text" android:textSize="52sp"
+                android:letterSpacing="-0.02" />
+            <TextClock android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp"
+                android:format12Hour="EEE, d MMMM" android:format24Hour="EEE, d MMMM" android:maxLines="1"
+                android:textColor="@color/op_sub" android:textSize="13sp" />
+            <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <FrameLayout android:layout_width="52dp" android:layout_height="52dp">
+                    <ProgressBar android:id="@+id/ring" style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:indeterminate="false" android:max="1" android:progress="0"
+                        android:progressDrawable="@drawable/widget_op_ring" />
+                    <TextView android:id="@+id/ringTxt" android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:gravity="center" android:text="0/0" android:textColor="@color/op_text" android:textSize="13sp"
+                        android:fontFamily="sans-serif-medium" />
+                </FrameLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginStart="10dp" android:orientation="vertical">
+                    <TextView android:id="@+id/streakN" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="0" android:textColor="@color/op_red" android:textSize="20sp"
+                        android:fontFamily="sans-serif-medium" android:includeFontPadding="false" />
+                    <TextView android:id="@+id/streakL" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:textColor="@color/op_sub" android:textSize="11sp" android:maxLines="1" android:ellipsize="end" />
+                    <TextView android:id="@+id/focus" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:textColor="@color/op_sub" android:textSize="11sp" android:maxLines="1" android:ellipsize="end" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1.1"
+            android:layout_marginStart="14dp" android:orientation="vertical">
+            <LinearLayout android:id="@+id/r1" style="@style/OpRow">
+                <ImageView android:id="@+id/d1" style="@style/OpDot" />
+                <TextView android:id="@+id/n1" style="@style/OpName" android:text="Open Habit Loop" />
+                <TextView android:id="@+id/s1" style="@style/OpStreak" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/r2" style="@style/OpRow">
+                <ImageView android:id="@+id/d2" style="@style/OpDot" />
+                <TextView android:id="@+id/n2" style="@style/OpName" />
+                <TextView android:id="@+id/s2" style="@style/OpStreak" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/r3" style="@style/OpRow">
+                <ImageView android:id="@+id/d3" style="@style/OpDot" />
+                <TextView android:id="@+id/n3" style="@style/OpName" />
+                <TextView android:id="@+id/s3" style="@style/OpStreak" />
+            </LinearLayout>
+            <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:background="@drawable/widget_op_row" android:orientation="vertical"
+                android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="7dp" android:paddingBottom="8dp">
+                <TextView android:id="@+id/tlabel" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="NEXT TASK" android:textColor="@color/op_red" android:textSize="10sp"
+                    android:fontFamily="sans-serif-medium" android:letterSpacing="0.08" android:maxLines="1" />
+                <TextView android:id="@+id/ttitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Nothing due" android:textColor="@color/op_text" android:textSize="13sp"
+                    android:fontFamily="sans-serif-medium" android:maxLines="1" android:ellipsize="end" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

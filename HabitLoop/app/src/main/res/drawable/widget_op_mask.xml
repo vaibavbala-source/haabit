@@ -1,0 +1,5 @@
+<!-- only gives the glass layers a rounded outline to clip to -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="28dp" />
+    <solid android:color="#00000000" />
+</shape>

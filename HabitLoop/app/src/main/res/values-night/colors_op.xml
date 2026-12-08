@@ -1,0 +1,8 @@
+<resources>
+    <color name="op_glass">#FF161616</color>
+    <color name="op_stroke">#26FFFFFF</color>
+    <color name="op_text">#FFF5F5F5</color>
+    <color name="op_sub">#99FFFFFF</color>
+    <color name="op_track">#33FFFFFF</color>
+    <color name="op_row">#14FFFFFF</color>
+</resources>
